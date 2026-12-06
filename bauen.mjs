@@ -3,7 +3,6 @@
 //
 //   /                 CookiWorld (index, datenschutz, impressum, support) – diese Adressen stehen in App Store Connect und
 //                     im Eltern-Bereich der App und dürfen sich nicht ändern
-//   /gewinnspiel      Teilnahmebedingungen Nikolaus-Verlosung (nur Deutsch, nur über den direkten Link)
 //   /cookisoft/       Übersicht aller Apps, Impressum und Datenschutz der Webseite
 //   /packandgo/       Pack & Go (index, datenschutz, impressum, support)
 //   /pitchd/          Pitchd – von Hand geschrieben, wird hier nicht gebaut, nur geprüft
@@ -107,8 +106,7 @@ const kopf = (L, pfad, app, ziel) => {
   return `<a class="kopf" href="${rel(pfad, ziel)}">${img}<span><b>${esc(app.name)}</b>${klein}</span></a>`;
 };
 
-// nurDe: Seite gibt es nur auf Deutsch (kein Sprachwechsel); versteckt: nur über den direkten Link (nicht in Suchmaschinen)
-function seite(L, pfad, { titel, beschreibung, symbol, kopfzeile, inhalt, fuss, nurDe = false, versteckt = false }) {
+function seite(L, pfad, { titel, beschreibung, symbol, kopfzeile, inhalt, fuss }) {
   const r = (z) => rel(pfad, z);
   const icons = symbol ? `\n<link rel="icon" type="image/png" href="${r(symbol.klein)}">\n<link rel="apple-touch-icon" href="${r(symbol.touch)}">` : '';
   const andere = L === 'de' ? `en/${pfad}` : pfad.slice(3);
@@ -120,7 +118,7 @@ function seite(L, pfad, { titel, beschreibung, symbol, kopfzeile, inhalt, fuss, 
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(titel)}</title>
 <meta name="description" content="${esc(beschreibung)}">
-<meta name="robots" content="${versteckt ? 'noindex, follow' : 'index, follow'}">
+<meta name="robots" content="index, follow">
 <link rel="stylesheet" href="${r('stil.css')}">${icons}
 </head>
 <body>
@@ -128,7 +126,7 @@ function seite(L, pfad, { titel, beschreibung, symbol, kopfzeile, inhalt, fuss, 
 ${kopfzeile}
 ${inhalt}
 </main>
-<footer>${[...fuss.map(([z, text]) => `<a href="${r(z)}">${text}</a>`), ...(nurDe ? [] : [sprache])].join(' · ')}</footer>
+<footer>${fuss.map(([z, text]) => `<a href="${r(z)}">${text}</a>`).join(' · ')} · ${sprache}</footer>
 </body>
 </html>
 `;
@@ -254,73 +252,6 @@ ${ALLGEMEIN.karte(L, { kinder: true, stand: CW.stand })}` }));
 <p><b>How do I delete everything?</b><br>Open “Optionen → Für Eltern” (Options → For parents, after a small sum), then “Spielstand löschen” (delete game progress). All three worlds, the stars and the recipes are then deleted. This cannot be undone.</p>
 <p><b>Does the game need the internet?</b><br>No. ${N} runs without the internet and sends nothing anywhere.</p>
 </div>`) }));
-}
-
-// ---------- CookiWorld: Teilnahmebedingungen Nikolaus-Verlosung (nur Deutsch) ----------
-// /gewinnspiel – nur über den direkten Link (aus dem Instagram-Profil), nicht in Navigation, Startseite oder Fußzeilen und
-// nicht in Suchmaschinen. Prüfvermerke geklärt (6.12.2026).
-{
-  const L = 'de', N = esc(CW.name);
-  neu(L, 'cookiworld', 'gewinnspiel.html', (p) => ({
-    symbol: CW.symbol, fuss: appFuss(L, CW, { uebersicht: false }), kopfzeile: kopf(L, p, CW, 'index.html'),
-    nurDe: true, versteckt: true,
-    titel: `Teilnahmebedingungen Nikolaus-Verlosung – ${CW.name}`,
-    beschreibung: `Teilnahmebedingungen für die Nikolaus-Verlosung von 50 Codes für ${CW.name} auf Instagram.`,
-    inhalt: `
-<div class="karte">
-<h1>Teilnahmebedingungen Nikolaus-Verlosung</h1>
-<p>Wir verlosen 50 Codes für die App ${N}. Hier steht, wer mitmachen kann, wie es geht und was mit den Daten passiert.</p>
-<h2>Veranstalter</h2>
-<address>${anschrift(L)}<br>(${studio})<br>E-Mail: ${mail}${tel(L)}</address>
-<p>Die Verlosung läuft auf Instagram über das Konto von ${studio}.</p>
-<p>Diese Aktion steht in keiner Verbindung zu Instagram und wird in keiner Weise von Instagram gesponsert, unterstützt oder organisiert. Die Teilnehmenden stellen Instagram von jeglicher Haftung frei.</p>
-</div>
-
-<div class="karte">
-<h2>Der Gewinn</h2>
-<ul>
-<li>50 Gratis-Codes (Werbecodes) für die App ${N} im App Store, Wert je 2,99 €.</li>
-<li>Pro Person höchstens ein Gewinn.</li>
-<li>Der Gewinn wird nicht bar ausgezahlt und kann nicht getauscht werden.</li>
-<li>Der Code wird im App Store eingelöst. Dafür braucht man einen Apple Account und ein iPhone oder iPad.</li>
-<li>Die Codes werden am Tag der Auslosung erzeugt und sind ab dann vier Wochen gültig.</li>
-</ul>
-
-<h2>Wer mitmachen kann</h2>
-<p>Personen ab 18 Jahren mit Wohnsitz in Deutschland. Nicht teilnehmen können der Veranstalter und seine Angehörigen.</p>
-
-<h2>So nehmen Sie teil</h2>
-<p>Schreiben Sie einen Kommentar unter den Verlosungsbeitrag und markieren Sie darin zwei andere Instagram-Konten. Mehrere Kommentare erhöhen die Gewinnchance nicht.</p>
-<p>Die Teilnahme ist kostenlos.</p>
-
-<h2>Zeitraum</h2>
-<p>Von der Veröffentlichung des Beitrags am 6. Dezember 2026 bis 13. Dezember 2026, 23:59 Uhr (MEZ). Spätere Kommentare nehmen nicht teil.</p>
-
-<h2>Auslosung und Benachrichtigung</h2>
-<ul>
-<li>Gibt es weniger als 50 gültige Teilnahmen, erhält jede gültige Teilnahme einen Code.</li>
-<li>Am 14. Dezember 2026 losen wir die Gewinner:innen per Zufall unter allen gültigen Teilnahmen aus.</li>
-<li>Wer gewinnt, erfährt es durch eine Antwort auf den eigenen Kommentar. Diese Antwort ist für alle sichtbar.</li>
-<li>Die Gewinner:innen melden sich innerhalb von 7 Tagen per Instagram-Direktnachricht bei ${studio}. Dort schicken wir den Code.</li>
-<li>Kommt innerhalb von 7 Tagen keine Nachricht, verfällt der Gewinn und wird neu ausgelost.</li>
-</ul>
-
-<h2>Ausschluss</h2>
-<p>Teilnahmen, die gegen diese Bedingungen verstoßen, zum Beispiel über falsche Angaben oder automatisch erzeugte Konten, zählen nicht.</p>
-
-<h2>Vorzeitiges Ende</h2>
-<p>Wir beenden die Verlosung nur aus wichtigem Grund vorzeitig, zum Beispiel wenn sie technisch oder rechtlich nicht mehr ordnungsgemäß laufen kann. Darauf weisen wir im Beitrag hin.</p>
-</div>
-
-<div class="karte">
-<h2>Datenschutz</h2>
-<p>Für die Verlosung verarbeiten wir nur Ihren Instagram-Namen und die Inhalte Ihrer Teilnahme (Kommentar und, wenn Sie gewinnen, die Direktnachrichten). Wir nutzen sie ausschließlich, um die Verlosung durchzuführen und die Codes zu übergeben.</p>
-<p>Rechtsgrundlage ist die Durchführung der Verlosung, an der Sie teilnehmen (Art. 6 Abs. 1 lit. b DSGVO).</p>
-<p>Wir löschen die Daten nach Abschluss der Verlosung und Übergabe der Codes, spätestens am 31. Januar 2027.</p>
-<p>Instagram verarbeitet Daten außerdem nach den eigenen Bestimmungen von Meta; darauf haben wir keinen Einfluss.</p>
-<p>Wer verantwortlich ist und welche Rechte Sie haben, steht in unserer <a href="${rel(p, 'datenschutz.html')}">Datenschutzerklärung</a>.</p>
-<p class="leise">Stand: 6. Dezember 2026</p>
-</div>` }));
 }
 
 // ---------- Pack & Go ----------
