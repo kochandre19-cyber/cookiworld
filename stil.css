@@ -56,3 +56,11 @@ footer a { margin: 0 8px; }
 .pruefen { display: inline-block; font-size: 14px; font-weight: 700; color: var(--tinte); background: var(--sonne); border-radius: 8px; padding: 0 8px; margin: 0 4px; }
 .knopf.mit-bild { display: flex; align-items: center; gap: 14px; }
 .knopf.mit-bild img { width: 56px; height: 56px; border-radius: 13px; flex: none; }
+/* App-Store-Abzeichen (Apples Datei unverändert): 40 px hoch, Breite aus dem Seitenverhältnis, rundherum mindestens
+   ¼ der Höhe (10 px) frei – oben und unten per Innenabstand, links und rechts steht nichts daneben */
+.abzeichen { margin: 0 0 12px; line-height: 0; }
+.abzeichen a { display: inline-block; padding: 10px 0; }
+.abzeichen a:focus-visible { outline-offset: 0; }
+.abzeichen img { display: block; height: 40px; width: auto; max-width: none; }
+.app-eintrag .abzeichen { margin: 0; }
+@media (max-width: 480px) { .karte > .abzeichen { text-align: center; } }

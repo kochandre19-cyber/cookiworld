@@ -9,6 +9,9 @@
 //   /sheepish/        Sheepish – von Hand geschrieben (nur Deutsch), wird hier nicht gebaut
 //   /en/…             dieselbe Struktur auf Englisch (Pitchd nur auf Deutsch)
 //
+// App-Store-Abzeichen: Apples Datei bilder/app-store-badge-de.svg unverändert (Kopie aus dem Spielprojekt, Prüfung unten),
+// nur auf den deutschen Seiten (es gibt nur das deutsche Abzeichen), Link aus daten/apps.json (appstore), selber Tab.
+//
 // Der allgemeine Teil (Verantwortlicher, Webseite/Hosting, E-Mail-Kontakt, Rechte) steht einmal in ALLGEMEIN und wird in
 // jede Datenschutzseite eingesetzt.
 //
@@ -43,6 +46,7 @@ const STAND_SEITE = { de: '15. November 2026', en: '15 November 2026' };
 
 const fehler = [];
 const hinweise = [];
+const ABZEICHEN = 'bilder/app-store-badge-de.svg';
 
 // ---------- Gegenprüfung mit dem Spielprojekt ----------
 const SPIEL = process.env.WW_SPIEL ?? join(homedir(), 'Code/weltenwerkstatt');
@@ -58,6 +62,9 @@ if (existsSync(join(SPIEL, 'src/info/anbieter.ts'))) {
   if (M.spiel !== CW.name) fehler.push(`CookiWorld-Name: daten/apps.json „${CW.name}“ ≠ marke.json „${M.spiel}“`);
   if (M.unterzeile !== CW.unterzeile.de) fehler.push(`CookiWorld-Unterzeile: daten/apps.json „${CW.unterzeile.de}“ ≠ marke.json „${M.unterzeile}“`);
   if (M.studio !== A.studio) fehler.push(`Studio: daten/anbieter.json „${A.studio}“ ≠ marke.json „${M.studio}“`);
+  const abz = join(SPIEL, 'public/store-bilder/marke/app-store-badge-de.svg');
+  if (!existsSync(ABZEICHEN)) fehler.push(`${ABZEICHEN} fehlt`);
+  else if (existsSync(abz) && !readFileSync(abz).equals(readFileSync(ABZEICHEN))) fehler.push(`${ABZEICHEN} weicht von Apples Datei im Spielprojekt ab (nicht verändern, neu kopieren)`);
 } else hinweise.push(`Spielprojekt nicht gefunden (${SPIEL}) – Gegenprüfung der Anbieterdaten übersprungen`);
 
 // ---------- Bausteine ----------
@@ -67,6 +74,10 @@ const mail = `<a href="mailto:${esc(A.email)}">${esc(A.email)}</a>`;
 const tel = (L) => (A.telefon?.trim() ? `<br>${t(L, 'Telefon', 'Phone')}: ${esc(A.telefon)}` : '');
 const anschrift = (L) => `${esc(A.name)}<br>${esc(A.strasse)}<br>${esc(A.plz)} ${esc(A.ort)}${L === 'en' ? '<br>Germany' : ''}`;
 const studio = esc(A.studio);
+
+// App-Store-Abzeichen mit Link (nur Deutsch): Höhe 40 px, Seitenverhältnis aus der Datei, Freiraum per CSS (.abzeichen)
+const abzeichen = (L, pfad, app) => (L === 'de' && app.appstore
+  ? `<p class="abzeichen"><a href="${esc(app.appstore)}"><img src="${rel(pfad, ABZEICHEN)}" alt="Laden im App Store" height="40"></a></p>\n` : '');
 
 // Relativer Verweis von einer Seite auf eine andere (beide als Pfad ab Wurzel, z. B. „en/packandgo/support.html“).
 function rel(von, nach) {
@@ -163,7 +174,7 @@ for (const L of ['de', 'en']) {
 <div class="held"><img src="${rel(p, CW.symbol.gross)}" alt="${t(L, `Das Symbol von ${N}: ein rosa Häuschen und ein Baum unter einem Regenbogen`, `The ${N} icon: a pink little house and a tree under a rainbow`)}" width="112" height="112">
 <div><h1>${N}</h1>
 <p>${t(L, 'Ein Spiel für Kinder ab etwa 4 Jahren: Häuser einrichten, Figuren anziehen, Tiere versorgen, kochen und eigene Geschichten erfinden – ohne Zeitdruck und ohne Strafen.', 'A game for children from about 4 years: furnish houses, dress up characters, look after animals, cook and invent your own stories – without time pressure and without penalties.')}</p></div></div>
-<p>${t(L, '<b>Für Eltern:</b> Keine Werbung, kein Konto, keine Datenübertragung. Das Spiel braucht kein Internet.', '<b>For parents:</b> No ads, no account, no data transfer. The game does not need the internet.')}</p>
+${abzeichen(L, p, CW)}<p>${t(L, '<b>Für Eltern:</b> Keine Werbung, kein Konto, keine Datenübertragung. Das Spiel braucht kein Internet.', '<b>For parents:</b> No ads, no account, no data transfer. The game does not need the internet.')}</p>
 <div class="knoepfe">
 <a class="knopf haupt" href="${rel(p, sprachPfad(L, 'support.html'))}">${t(L, 'Hilfe &amp; Kontakt<small>Fragen, Wünsche, Fehler im Spiel</small>', 'Help &amp; contact<small>Questions, wishes, bugs in the game</small>')}</a>
 <a class="knopf" href="${rel(p, sprachPfad(L, 'datenschutz.html'))}">${t(L, 'Datenschutz<small>Was mit Daten passiert – kurz gesagt: nichts</small>', 'Privacy<small>What happens to data – in short: nothing</small>')}</a>
@@ -283,7 +294,7 @@ ${PG.analyse.map((d) => `<li><b>${esc(d.name)}</b> (${esc(d.anbieter)}): ${esc(d
 <div><h1>${N}</h1>
 <p>${esc(PG.beschreibung[L])}</p>
 <p class="leise">${t(L, `Eine App von ${studio}.`, `An app by ${studio}.`)}</p></div></div>
-<div class="knoepfe">
+${abzeichen(L, p, PG)}<div class="knoepfe">
 <a class="knopf haupt" href="${rel(p, `${o}support.html`)}">${t(L, 'Hilfe &amp; Kontakt<small>Fragen, Wünsche, Fehler</small>', 'Help &amp; contact<small>Questions, wishes, bugs</small>')}</a>
 <a class="knopf" href="${rel(p, `${o}datenschutz.html`)}">${t(L, 'Datenschutz<small>Was mit Daten passiert</small>', 'Privacy<small>What happens to data</small>')}</a>
 <a class="knopf" href="${rel(p, `${o}impressum.html`)}">${t(L, `Impressum<small>Wer hinter ${N} steht</small>`, `Legal notice<small>Who is behind ${N}</small>`)}</a>
@@ -390,7 +401,9 @@ for (const L of ['de', 'en']) {
 ${Object.entries(APPS).map(([id, a]) => {
     const unter = a.beschreibung?.[L] ?? a.unterzeile?.[L];
     const bild = a.symbol?.kopf ? `<img src="${rel(p, a.symbol.kopf)}" alt="" width="56" height="56">` : '';
-    return `<a class="knopf mit-bild" href="${rel(p, ziel[id])}">${bild}<span>${esc(a.name)}${nurDe(id)}${unter ? `<small>${esc(unter)}</small>` : ''}</span></a>`;
+    const knopf = `<a class="knopf mit-bild" href="${rel(p, ziel[id])}">${bild}<span>${esc(a.name)}${nurDe(id)}${unter ? `<small>${esc(unter)}</small>` : ''}</span></a>`;
+    const abz = abzeichen(L, p, a);
+    return abz ? `<div class="app-eintrag">${knopf}\n${abz}</div>` : knopf;
   }).join('\n')}
 </div>
 </div>` }));

@@ -49,3 +49,8 @@ details p { margin: 8px 0 0; }
 footer { max-width: 720px; margin: 0 auto; padding: 8px 16px 32px; font-size: 14px; color: var(--leise); text-align: center; }
 footer a { color: var(--leise); }
 @media (max-width: 480px) { .held { flex-direction: column; align-items: flex-start; } h1 { font-size: 26px; } }
+/* App-Store-Abzeichen (Apples Datei unverändert): 40 px hoch, Breite aus dem Seitenverhältnis, rundherum mindestens
+   ¼ der Höhe (10 px) frei */
+.abzeichen { margin: 0 0 12px; line-height: 0; }
+.abzeichen a { display: inline-block; padding: 10px 0; }
+.abzeichen img { display: block; height: 40px; width: auto; max-width: none; }
