@@ -461,16 +461,21 @@ for (const [pfad, { app, html }] of Object.entries(SEITEN)) {
   if (/CookiSoft/.test(html)) fehler.push(`${pfad}: Schreibweise „CookiSoft“ – richtig ist „Cookisoft“`);
 }
 
-// Pitchd (von Hand geschrieben): nur Hinweise
+// Pitchd (von Hand geschrieben): nur Hinweise. Kontakt dort ist A.pitchdEmail (nicht A.email);
+// noreply@pitchd-app.de ist der Absender der Anmeldecodes und darf zusätzlich vorkommen.
+const PD_ABSENDER = 'noreply@pitchd-app.de';
+if (!A.pitchdEmail) fehler.push('daten/anbieter.json: Feld pitchdEmail fehlt');
 for (const [datei, erwartet] of [
-  ['datenschutz.html', { 'E-Mail': A.email, Straße: A.strasse, Ort: `${A.plz} ${A.ort}` }],
-  ['impressum.html', { 'E-Mail': A.email, Straße: A.strasse, Ort: `${A.plz} ${A.ort}`, Telefon: A.telefon }],
-  ['support.html', { 'E-Mail': A.email }],
+  ['datenschutz.html', { 'E-Mail': A.pitchdEmail, Straße: A.strasse, Ort: `${A.plz} ${A.ort}` }],
+  ['impressum.html', { 'E-Mail': A.pitchdEmail, Straße: A.strasse, Ort: `${A.plz} ${A.ort}`, Telefon: A.telefon }],
+  ['support.html', { 'E-Mail': A.pitchdEmail }],
 ]) {
   const p = `${PD.ordner}${datei}`;
   let html = '';
   try { html = readFileSync(p, 'utf8'); } catch { hinweise.push(`${p} fehlt`); continue; }
   for (const [was, wert] of Object.entries(erwartet)) if (wert && !html.includes(esc(wert)) && !html.includes(wert)) hinweise.push(`${p}: ${was} „${wert}“ aus daten/anbieter.json fehlt – Seite von Hand angleichen`);
+  const fremd = new Set((html.match(/[\w.%+-]+@[\w-]+(?:\.[\w-]+)+/g) ?? []).filter((m) => m !== A.pitchdEmail && m !== PD_ABSENDER));
+  for (const m of fremd) hinweise.push(`${p}: unbekannte E-Mail-Adresse „${m}“ (erwartet ${A.pitchdEmail}, Absender ${PD_ABSENDER})`);
 }
 
 for (const h of hinweise) console.warn(`Hinweis: ${h}`);
